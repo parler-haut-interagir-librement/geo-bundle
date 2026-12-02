@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=9bab56275987c0355d28e6d509c3be5e038e9759a0a4d31b5c438a6185be2d65 -->
+<!-- phil-dev source-sha256=5b6d976aec4d6c7d9b94f3c9dfca1f5564ed07021b97a2c4486971b153b6fc88 -->
 # Twig
 
 | Nom | Genre | Donne |
@@ -11,6 +11,11 @@
 {{ geo_distance(here, store.position)|format_distance }}
 <li {{ geo_attributes(store.position, 3) }}>{{ store.name }}</li>
 ```
+
+Sans locale, `format_distance` utilise la locale courante du `LocaleSwitcher` de Symfony — celle de la requête, ou celle
+que fixe `runWithLocale()` —, et la locale par défaut de PHP seulement quand l'application désactive le traducteur. Une sous-requête
+dans une autre langue laisse derrière elle la locale par défaut de PHP ; le `LocaleSwitcher` revient à la locale de la
+page, de sorte que le reste de la page garde ses chiffres.
 
 `format_distance` construit un formateur de nombres par locale et garde ceux de 64 locales au plus : les locales tirées
 des requêtes ne peuvent donc pas faire croître la mémoire d'un worker qui vit d'une requête à l'autre.

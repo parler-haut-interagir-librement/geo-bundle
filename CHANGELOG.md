@@ -4,6 +4,20 @@ All notable changes to `phil/geo-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.4-alpha - 2026-12-02
+
+### Changed
+
+- `symfony/translation` is required, no longer suggested: its `LocaleSwitcher`, whose locale `format_distance` follows
+  when given none, is always there to give the page its locale back after a sub-request. PHP's default locale serves
+  only an application that turns the translator off.
+
+### Fixed
+
+- `format_distance` without a locale writes the digits of the current locale of Symfony's `LocaleSwitcher`, and of
+  PHP's default locale only without one: a sub-request in another language, which leaves PHP's default locale behind,
+  no longer changes the language of the rest of the page. `symfony/translation-contracts` is required.
+
 ## 0.1.3-alpha - 2026-12-01
 
 ### Security
