@@ -23,10 +23,11 @@
         "php": ">=8.5",
         "ext-intl": "*",
         "ext-zlib": "*",
-        "phil/geo": "^0.1.1@dev",
+        "phil/geo": "^0.1.2@dev",
         "symfony/config": "^8.2",
         "symfony/dependency-injection": "^8.2",
         "symfony/form": "^8.2",
+        "symfony/lock": "^8.2",
         "symfony/options-resolver": "^8.2",
         "symfony/translation": "^8.2",
         "symfony/translation-contracts": "^3.8"

@@ -1,8 +1,30 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/geo-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.5-alpha - 2026-12-08
+
+### Security
+
+- Requires `phil/geo` 0.1.2-alpha, whose messages no longer name the IP address looked up; earlier versions are no
+  longer accepted.
+
+### Added
+
+- `ip_locator.maxmind.lock_factory`, the service id of the Symfony Lock factory `phil:geo:maxmind:update` runs under,
+  and the matching last argument of `DatabaseUpdater`: hosts that update one database on shared storage, where flock
+  may not hold, name a factory whose store they share.
+
+### Changed
+
+- `DatabaseUpdater` takes its lock through `symfony/lock`, now required, named `DatabaseUpdater::LOCK_PREFIX` and the
+  SHA-256 of the database's path. Without a factory, the lock is a flock file beside the database,
+  `sf.phil_geo.maxmind-` and a hash, in place of `<database>.lock`, which can be deleted once no update of the
+  previous version runs. A lock that cannot be taken fails the update with the reason.
 
 ## 0.1.4-alpha - 2026-12-02
 
