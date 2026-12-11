@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=c3542526190bb08a914d8b35ab071f42a1acd670362a3e3e7cf8584540c456a2 -->
+<!-- phil-dev source-sha256=b17aa2d3f471277c1d464ecc2092a7dc97e74a051e23cd61d581e362051d89e7 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -7,9 +7,33 @@ Tous les changements notables de `phil/geo-bundle` sont consignés dans ce fichi
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
 
-## Non publié
+## 0.2.0-alpha - 2026-12-11
 
-La prochaine version est la 0.1.5-alpha.
+### Ajouté
+
+- `ip_locator.maxmind.lock.ttl` et `DatabaseUpdater::LOCK_TTL`, le dernier argument correspondant de
+  `DatabaseUpdater` : les secondes que vit au plus le verrou de `phil:geo:maxmind:update` dans un stockage dont les
+  verrous expirent, une heure par défaut, pour qu'un hôte qui meurt en le tenant ne bloque pas les mises à jour pour de
+  bon. Le fichier flock par défaut n'en tient pas compte.
+
+### Modifié
+
+- Le verrou de `phil:geo:maxmind:update` se règle dans un seul nœud, `ip_locator.maxmind.lock`, comme dans
+  phil/backup-bundle : `ip_locator.maxmind.lock_factory` devient `ip_locator.maxmind.lock.factory` ; renommez la clé
+  dans votre configuration.
+- L'alias de la branche `main` est `0.2.x-dev`, la version mineure qu'ouvrent ces changements, pour que les paquets
+  qui exigent la 0.2 s'installent à côté de la branche principale.
+
+- `symfony/lock` est suggéré, plus requis : seul un compte MaxMind, qui télécharge la base, en a besoin, et un tel
+  compte sans le paquet est refusé avec le `composer require` à lancer. Une application qui règle
+  `ip_locator.maxmind.account_id` exige elle-même `symfony/lock`.
+
+- Le verrou d'une mise à jour est pris pour `lock.ttl` secondes au lieu d'aucune : avec un stockage dont les verrous
+  expirent, comme Redis, la durée propre au stockage, 300 secondes pour Redis, n'écourte plus un téléchargement lent.
+- L'archive que MaxMind envoie est comparée à sa somme publiée par `hash_equals()`, ce que l'analyse de propagation
+  demande pour tout condensé : aucun secret n'est en jeu, et l'analyse n'a plus besoin d'une exception pour le fichier.
+
+## 0.1.5-alpha - 2026-12-08
 
 ### Sécurité
 
