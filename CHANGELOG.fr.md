@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=b17aa2d3f471277c1d464ecc2092a7dc97e74a051e23cd61d581e362051d89e7 -->
+<!-- phil-dev source-sha256=27fd2ba5600f3c0987e4cab308fd3ab84196a9913e379bce6f49a39ffe4cd74b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `phil/geo-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-16
+
+### Sécurité
+
+- Exige `symfony/form` en 8.2.2 : les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions
+  antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/form` `CVE-2026-151734` et `CVE-2026-149616`.
 
 ## 0.2.0-alpha - 2026-12-11
 
