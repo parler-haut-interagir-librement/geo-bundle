@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=36c637679bc7e70936f98eb49f7e9cd1b3475bd870a982977c82d9d1ba864fd6 -->
+<!-- phil-dev source-sha256=7ea4e16d788c78c2ced5939e1bdf54b985cc4d76572848fc68a36053cc0631fc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,14 @@
 Tous les changements notables de `phil/geo-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.1-alpha - 2026-12-22
+
+### Sécurité
+
+- Refuse `twig/twig` avant la 3.32.1 quand il est installé : la version de sécurité de Twig du 2026-12-21 corrige les
+  avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé),
+  `CVE-2026-156288`, `CVE-2026-156285` et `CVE-2026-156286`.
 
 ## 0.3.0-alpha - 2026-12-18
 
